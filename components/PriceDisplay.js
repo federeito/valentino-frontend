@@ -8,6 +8,7 @@ const formatPrice = (price) => {
 
 export const PriceDisplay = ({ 
     price, 
+    stock,
     className = "", 
     size = "default",
     showLoginPrompt = true,
@@ -16,6 +17,10 @@ export const PriceDisplay = ({
 }) => {
     const { canViewPrices, isLoading, isLoggedIn } = usePriceVisibility();
     const router = useRouter();
+
+    if (stock !== undefined && stock !== null && Number(stock) <= 0) {
+        return null;
+    }
 
     if (isLoading && !showPrice) {
         return (

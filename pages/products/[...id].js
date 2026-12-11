@@ -333,19 +333,22 @@ export default function ProductPage({ product }) {
                                     </div>
                                 </div>
 
-                                <div className="bg-gradient-to-r from-pink-50/50 to-blue-50/50 rounded-2xl p-6 mb-8 border border-pink-100">
-                                    <div className="flex items-baseline gap-4">
-                                        <PriceDisplay 
-                                            price={product.Precio} 
-                                            size="large"
-                                            className="!text-gray-800"
-                                            showUnit={false}
-                                        />
-                                        {canViewPrices && (
-                                            <span className="text-gray-600 text-lg font-light tracking-wide">por unidad</span>
-                                        )}
+                                {product.stock > 0 && (
+                                    <div className="bg-gradient-to-r from-pink-50/50 to-blue-50/50 rounded-2xl p-6 mb-8 border border-pink-100">
+                                        <div className="flex items-baseline gap-4">
+                                            <PriceDisplay
+                                                price={product.Precio}
+                                                stock={product.stock}
+                                                size="large"
+                                                className="!text-gray-800"
+                                                showUnit={false}
+                                            />
+                                            {canViewPrices && (
+                                                <span className="text-gray-600 text-lg font-light tracking-wide">por unidad</span>
+                                            )}
+                                        </div>
                                     </div>
-                                </div>
+                                )}
 
                                 <ColorSelector />
 

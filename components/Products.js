@@ -103,16 +103,19 @@ export default function Products({ products, showPrice = false }) {
                             )}
 
                             {/* Price Display - No Cart Button */}
-                            <div className="mt-3">
-                                <PriceDisplay 
-                                    price={product.Precio} 
-                                    size="small"
-                                    className="text-gray-800"
-                                    showUnit={true}
-                                    showLoginPrompt={false}
-                                    showPrice={showPrice}
-                                />
-                            </div>
+                            {product.stock > 0 && (
+                                <div className="mt-3">
+                                    <PriceDisplay 
+                                        price={product.Precio}
+                                        stock={product.stock}
+                                        size="small"
+                                        className="text-gray-800"
+                                        showUnit={true}
+                                        showLoginPrompt={false}
+                                        showPrice={showPrice}
+                                    />
+                                </div>
+                            )}
                         </div>
 
                         {/* Glow effect on hover */}

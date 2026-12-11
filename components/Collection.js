@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import Footer from './Footer';
-
-const formatPrice = (price) => {
-    return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-};
+import { PriceDisplay } from './PriceDisplay';
 
 export default function Collection({ product }) {
     const [isVisible, setIsVisible] = useState(false);
@@ -35,10 +32,18 @@ export default function Collection({ product }) {
                                     <p className="mt-3 sm:mt-4 text-sm sm:text-base text-gray-600 font-light tracking-wide leading-relaxed">
                                         {product.Descripción}
                                     </p>
-                                    <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 sm:px-6 py-2 rounded-full font-medium shadow-lg shadow-red-500/30 tracking-wide text-sm sm:text-base">
-                                        <span className="animate-pulse">💫</span>
-                                        <span>$ {formatPrice(product.Precio)} c/u</span>
-                                    </div>
+                                    {product.stock > 0 && (
+                                        <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 sm:px-6 py-2 rounded-full font-medium shadow-lg shadow-red-500/30 tracking-wide text-sm sm:text-base">
+                                            <span className="animate-pulse">💫</span>
+                                            <PriceDisplay
+                                                price={product.Precio}
+                                                stock={product.stock}
+                                                className="[&_span]:!text-white"
+                                                size="small"
+                                                showPrice={true}
+                                            />
+                                        </div>
+                                    )}
                                 </header>
 
                                 <Link href={'/accesorios-para-el-pelo'} 

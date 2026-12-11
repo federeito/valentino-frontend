@@ -556,14 +556,17 @@ export default function Products({ allProducts = [], categories = [] }) {
                                                     )}
 
                                                     {/* Precio con control de visibilidad - Use proper PriceDisplay */}
-                                                    <div className="mb-3 sm:mb-4">
-                                                        <PriceDisplay 
-                                                            price={product.Precio} 
-                                                            size="small"
-                                                            className="text-gray-800 text-sm sm:text-base"
-                                                            showUnit={true}
-                                                        />
-                                                    </div>
+                                                    {product.stock > 0 && (
+                                                        <div className="mb-3 sm:mb-4">
+                                                            <PriceDisplay
+                                                                price={product.Precio}
+                                                                stock={product.stock}
+                                                                size="small"
+                                                                className="text-gray-800 text-sm sm:text-base"
+                                                                showUnit={true}
+                                                            />
+                                                        </div>
+                                                    )}
 
                                                     {/* Botones - Icon trigger with expandable actions */}
                                                     {!product.stock ? (
