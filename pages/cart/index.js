@@ -260,8 +260,7 @@ export default function Cart() {
                 });
             } else if (window?.location.href.includes('canceled=1')) {
                 setIsCanceled(true);
-                clearCart();
-                toast.error('La compra fue cancelada', {
+                toast.error('El pago fue cancelado. Tus productos siguen en el carrito', {
                     duration: 5000,
                 });
             } else if (window?.location.href.includes('pending=1')) {
@@ -639,7 +638,17 @@ export default function Cart() {
         return (
             <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4" role="alert">
                 <p className="font-bold">¡Pago cancelado!</p>
-                <p>El pago fue cancelado. Si tienes algún problema, por favor contáctanos.</p>
+                <p>No se realizó ningún cobro y tus productos siguen guardados en el carrito.</p>
+                <button
+                    type="button"
+                    className="mt-4 rounded-sm bg-primary px-5 py-2 font-medium text-white"
+                    onClick={() => {
+                        window.history.replaceState({}, '', '/cart');
+                        setIsCanceled(false);
+                    }}
+                >
+                    Volver al carrito
+                </button>
             </div>
         );
     }
