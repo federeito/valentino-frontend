@@ -636,19 +636,50 @@ export default function Cart() {
     }
     if (isCanceled) {
         return (
-            <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4" role="alert">
-                <p className="font-bold">¡Pago cancelado!</p>
-                <p>No se realizó ningún cobro y tus productos siguen guardados en el carrito.</p>
-                <button
-                    type="button"
-                    className="mt-4 rounded-sm bg-primary px-5 py-2 font-medium text-white"
-                    onClick={() => {
-                        window.history.replaceState({}, '', '/cart');
-                        setIsCanceled(false);
-                    }}
+            <div className="flex min-h-[calc(100vh-120px)] items-center justify-center px-4 py-12">
+                <section
+                    className="w-full max-w-lg rounded-lg border border-gray-200 bg-white px-6 py-10 text-center shadow-lg sm:px-10"
+                    aria-labelledby="payment-canceled-title"
                 >
-                    Volver al carrito
-                </button>
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-primary">
+                        <svg
+                            className="h-8 w-8"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            aria-hidden="true"
+                        >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.3 3.8 2.5 17.3A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.7L13.7 3.8a2 2 0 0 0-3.4 0Z" />
+                        </svg>
+                    </div>
+                    <h1 id="payment-canceled-title" className="mt-6 text-2xl font-semibold text-accent sm:text-3xl">
+                        El pago no se completó
+                    </h1>
+                    <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-600 sm:text-base">
+                        No se realizó ningún cobro. Tus productos siguen guardados en el carrito para que puedas continuar cuando quieras.
+                    </p>
+                    <button
+                        type="button"
+                        className="group mx-auto mt-7 flex w-full items-center justify-center gap-3 rounded-lg border border-primary bg-primary px-6 py-3 text-white transition-colors hover:bg-transparent hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto"
+                        onClick={() => {
+                            window.history.replaceState({}, '', '/cart');
+                            setIsCanceled(false);
+                        }}
+                    >
+                        <span className="font-medium">Volver al carrito</span>
+                        <svg
+                            className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            aria-hidden="true"
+                        >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
+                        </svg>
+                    </button>
+                </section>
             </div>
         );
     }
