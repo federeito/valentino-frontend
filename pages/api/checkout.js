@@ -154,9 +154,10 @@ export default async function handler(req, res) {
                 currency_id: "ARS",
             }));
 
-            // Determine if we're in sandbox mode
             const isSandbox = process.env.MP_SANDBOX_MODE === 'true';
-            const baseUrl = isSandbox ? process.env.SUCCESS_URL : process.env.SUCCESS_URL;
+            const baseUrl = isSandbox
+                ? (process.env.SUCCESS_URL || 'http://localhost:3000').replace(/\/+$/, '')
+                : 'https://www.soledadaccesorios.com.ar';
 
             const preference = await new Preference(mercadopago).create({
                 body: {
